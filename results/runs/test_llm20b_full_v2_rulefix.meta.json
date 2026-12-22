@@ -1,0 +1,19 @@
+{
+    "run": "test_llm20b_full_v2_rulefix",
+    "split": "test",
+    "n_items": 40,
+    "options": {
+        "method": "pipeline",
+        "model": "openai\/gpt-oss-20b",
+        "context": "full",
+        "top_k": 5,
+        "prompt_version": "v2",
+        "bm25_threshold": 3
+    },
+    "temperature": 0,
+    "seed": 42,
+    "started_at": "2026-12-22T10:21:16+07:00",
+    "php": "8.0.28",
+    "posthoc": true,
+    "note": "Áp luật chặn bổ sung lên log của test_llm20b_full_v2 (không gọi lại API). Luật rút ra từ lỗi trên test: số liệu lạc quan."
+}

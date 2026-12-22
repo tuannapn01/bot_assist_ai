@@ -1,0 +1,164 @@
+id,split,origin,department_id,text,gold_id,category,ambiguous,n_occurrences
+q001,test,real_pilot,1,Dữ liệu này bạn lấy từ đâu?,0,out_of_scope,0,1
+q002,dev,real_pilot,1,Hello,301,greeting,0,8
+q003,test,real_pilot,1,Helo,301,greeting,0,1
+q004,dev,real_pilot,1,Hi IT,301,greeting,0,1
+q005,dev,real_pilot,1,Hi [TÊN],301,greeting,0,1
+q006,test,real_pilot,1,Hiii,301,greeting,0,1
+q007,dev,real_pilot,1,Máy không lên nguồn,101,specific,0,5
+q008,dev,real_pilot,1,Máy không lên nguồn LINE 45,101,specific,0,1
+q009,dev,real_pilot,1,Máy tính tôi không lên nguồn hỗ trợ giúp tôi nhé,101,specific,0,2
+q010,dev,real_pilot,1,Quy trình xin mua máy tính mới,111,specific,0,2
+q011,dev,real_pilot,1,Trss,0,noise,0,1
+q012,dev,real_pilot,1,Tôi cần bỗ trợ máy tính,0,vague,0,1
+q013,dev,real_pilot,1,Tôi cần thay đổi thông tin máy,0,vague,0,1
+q014,dev,real_pilot,1,Tôi không làm được,0,followup,0,1
+q015,dev,real_pilot,1,Tôi muốn hỏi về bảo hiểm xã hội ạ,0,cross_dept,0,1
+q016,dev,real_pilot,1,Tôi muốn thay đổi mật khẩu,102,specific,0,1
+q017,dev,real_pilot,1,"Tôi quên mật khẩu rồi, xin hướng dẫn cấp lại",102,specific,0,1
+q018,dev,real_pilot,1,Tôi vào web không được,115,specific,0,1
+q019,dev,real_pilot,1,Tôi vẫn không tìm được tài liệu trên,0,followup,0,1
+q020,dev,real_pilot,1,Vẫn không được,0,followup,0,1
+q021,dev,real_pilot,1,Xin chào IT,301,greeting,0,1
+q022,dev,real_pilot,1,cấp lại mật khẩu,102,specific,0,1
+q023,dev,real_pilot,1,giúp tôi cấp lại mật khẩu nhé IT,102,specific,0,2
+q024,dev,real_pilot,1,hello IT giúp tôi việc này với,0,vague,0,1
+q025,dev,real_pilot,1,hello bạn,301,greeting,0,1
+q026,dev,real_pilot,1,hello các bạn phòng IT nhé,301,greeting,0,1
+q027,dev,real_pilot,1,hi,301,greeting,0,12
+q028,test,real_pilot,1,hi anh,301,greeting,0,1
+q029,dev,real_pilot,1,hi đã sửa xong chưa?,0,followup,0,1
+q030,test,real_pilot,1,không lên máy,101,variant,1,1
+q031,dev,real_pilot,1,may khong len nguon,101,variant,0,1
+q032,test,real_pilot,1,mua máy,111,specific,0,1
+q033,dev,real_pilot,1,máy hỏng,112,specific,1,2
+q034,dev,real_pilot,1,máy mình bị lên nguồn,101,variant,1,1
+q035,dev,real_pilot,1,"máy mình bị lỗi không lên nguồn, bạn giúp mình với nhé!",101,specific,0,1
+q036,dev,real_pilot,1,máy mình không lên nguồn,101,specific,0,1
+q037,test,real_pilot,1,máy mình không đăng nhập được mật khẩu,102,specific,0,1
+q038,dev,real_pilot,1,máy mình lỗi mật khẩu,102,specific,0,1
+q039,dev,real_pilot,1,máy tình tôi không lên nguồn,101,variant,0,1
+q040,test,real_pilot,1,máy tôi bật không lên,101,variant,0,1
+q041,test,real_pilot,1,"máy tôi không lên máy, vui lòng giúp tôi nhé!",101,variant,0,1
+q042,dev,real_pilot,1,máy tôi không lên nguồn,101,specific,0,1
+q043,dev,real_pilot,1,mình có rất nhiều việc cần bạn hỗ trợ,0,vague,0,1
+q044,dev,real_pilot,1,"mình không cần hỗ trợ gì cả, chỉ là muốn hói hello thôi",301,greeting,0,1
+q045,dev,real_pilot,1,mình muốn hỏi về thai sản,0,cross_dept,0,1
+q046,dev,real_pilot,1,mật khẩu,102,specific,1,3
+q047,test,real_pilot,1,nhờ bạn sửa máy,112,specific,0,1
+q048,dev,real_pilot,1,quên mật khẩu,102,specific,0,3
+q049,test,real_pilot,1,test yêu cầu,0,noise,0,1
+q050,test,real_pilot,1,thắc mắc về bảo hiểm xã hội,0,cross_dept,0,1
+q051,test,real_pilot,1,tôi cần hỗ trợ gấp,0,vague,0,1
+q052,dev,real_pilot,1,tôi cần sửa máy gấp,112,specific,0,1
+q053,test,real_pilot,1,tôi kiểm tra rồi mà không được,0,followup,0,1
+q054,dev,real_pilot,1,tôi là [TÊN] it đây,301,greeting,1,1
+q055,dev,real_pilot,1,tạo giúp tôi ticket nehs,0,human_request,0,1
+q056,dev,real_pilot,1,xin chào bạn,301,greeting,0,1
+q057,dev,real_pilot,1,xin chào bạn nhé,301,greeting,0,2
+q058,dev,real_pilot,1,xin máy tính,111,specific,0,2
+q059,dev,real_pilot,1,Đổi mật khẩu máy,102,specific,0,1
+q060,dev,real_pilot,2,Cho mình hỏi về bao hiểm xã hội nhé,201,variant,0,1
+q061,dev,real_pilot,2,Hi,301,greeting,0,9
+q062,dev,real_pilot,2,Tôi còn bao nhiêu ngày nghỉ phép,203,specific,0,1
+q063,test,real_pilot,2,"Tôi cần hỏi về bảo hiểm xã hội, giúp tôi nhé!",201,specific,0,3
+q064,dev,real_pilot,2,"Tôi cần hỏi về bảo hiểm xã hội, giúp tôi nhé! giúp tôi nhanh vì đang cần",201,specific,0,1
+q065,dev,real_pilot,2,Tôi cần người hỗ trợ,0,human_request,0,1
+q066,dev,real_pilot,2,Tôi cần sửa máy tính gấp,0,cross_dept,0,1
+q067,dev,real_pilot,2,Tôi muốn hỏi về các chế độ chính sách của công ty,206,specific,0,1
+q068,test,real_pilot,2,Tôi muốn kiểm tra lương,205,specific,0,2
+q069,dev,real_pilot,2,Tôi thắc mắc về bảo hiểm xã hội,201,specific,0,1
+q070,test,real_pilot,2,Tôi đang thắt mắc về bảo hiểm xã hội,201,variant,0,1
+q071,dev,real_pilot,2,[URL],0,noise,0,1
+q072,dev,real_pilot,2,bao hiểm xã hội,201,variant,0,1
+q073,test,real_pilot,2,chào bạn yêu,301,greeting,0,1
+q074,dev,real_pilot,2,giúp tôi sửa máy tính nhé,0,cross_dept,0,1
+q075,dev,real_pilot,2,giúp tôi thắc mắc về bảo hiểm xã hội,201,specific,0,1
+q076,test,real_pilot,2,hello,301,greeting,0,8
+q077,dev,real_pilot,2,hello bạn,301,greeting,0,1
+q078,dev,real_pilot,2,hello bạn HR,301,greeting,0,2
+q079,dev,real_pilot,2,hello bạn yêu,301,greeting,0,1
+q080,dev,real_pilot,2,hi bạn yêu,301,greeting,0,1
+q081,dev,real_pilot,2,hi hi hi thắc mắc về bảo hiểm xã hội hahaha,201,variant,0,1
+q082,dev,real_pilot,2,hi hr cho tôi hỏi về bao hiểm xã hội nhé,201,variant,0,1
+q083,dev,real_pilot,2,hỏi về phép năm,203,specific,0,1
+q084,test,real_pilot,2,mình mới có thai mình hỏi về chế đội thai sản ạ,202,variant,0,1
+q085,dev,real_pilot,2,sdgdsfgdsfgsdg,0,noise,0,1
+q086,dev,real_pilot,2,test bao hiểm xã hội,201,variant,1,1
+q087,dev,real_pilot,2,thắc mắc về bảo hiểm xã hội,201,specific,0,6
+q088,dev,real_pilot,2,tôi cần hỏi về bảo hiểm xã hội,201,specific,0,1
+q089,dev,real_pilot,2,tôi cần hỗ trợ gấp,0,vague,0,1
+q090,test,real_pilot,2,tôi cần người trả lời trưc tiếp,0,human_request,0,1
+q091,dev,real_pilot,2,tôi hỏi về bảo hiểm xã hội,201,specific,0,1
+q092,dev,real_pilot,2,tôi hỏi về chế độ thai sản ạ,202,specific,0,2
+q093,dev,real_pilot,2,tôi hỏi về ngày nghỉ phép không phải chế độ chính sách cho người mang thai,203,variant,0,1
+q094,dev,real_pilot,2,tôi hỏi về ngày phép trong năm,203,specific,0,1
+q095,dev,real_pilot,2,tôi muốn hỏi chính sách bảo hiểm,201,specific,1,1
+q096,test,real_pilot,2,tôi muốn hỏi về bảo hiểm xã hội ạ,201,specific,0,1
+q097,test,real_pilot,2,tôi muốn hỏi về bảo hiểm xã hội.,201,specific,0,4
+q098,dev,real_pilot,2,tôi muốn hỏi về tiền lương,205,specific,0,1
+q099,dev,real_pilot,2,tôi muốn hỏi về tổng số ngày phép trong năm của tôi,203,specific,0,1
+q100,dev,real_pilot,2,tôi muốn hỏi về đủ thứ trên đời,0,vague,0,1
+q101,test,real_pilot,2,"tôi thắc mắc về bảo hiểm xã hội, giúp tôi nhé",201,specific,0,2
+q102,dev,real_pilot,2,tạo giúp tôi ticket nhé,0,human_request,0,2
+q103,dev,real_pilot,2,tạo ticket giúp tôi nhé,0,human_request,0,1
+q104,dev,real_pilot,2,xin chào,301,greeting,0,1
+q105,test,real_pilot,2,xin chào bạn,301,greeting,0,1
+q106,dev,real_pilot,2,xin hỏi về bảo hiểm xã hội,201,specific,0,1
+q107,test,real_pilot,2,ákfbnsadakfbsakjfbasasf,0,noise,0,1
+q108,dev,synthetic,1,PC bam nut nguon khong len,101,variant,0,1
+q109,dev,synthetic,1,PDA ở kho không scan được wisdom,109,specific,0,1
+q110,dev,synthetic,1,chuột với bàn phím bị hư rồi,112,specific,0,1
+q111,dev,synthetic,1,cài giúp mình phần mềm autocad,113,specific,0,1
+q112,dev,synthetic,1,căng tin hôm nay ăn gì vậy,0,out_of_scope,0,1
+q113,dev,synthetic,1,cảm ơn bạn nhiều,0,out_of_scope,1,1
+q114,dev,synthetic,1,cấp giúp tài khoản wisdom cho bạn mới vào kho,110,specific,0,1
+q115,dev,synthetic,1,cần link zoom để họp với khách chiều nay,106,specific,0,1
+q116,test,synthetic,1,file trong máy tự đổi đuôi không mở được,114,variant,1,1
+q117,test,synthetic,1,forgot my password,102,variant,0,1
+q118,dev,synthetic,1,họp zoom mà không nghe được tiếng,106,specific,0,1
+q119,dev,synthetic,1,khong nhan duoc email tu khach hang,105,variant,0,1
+q120,test,synthetic,1,laptop cắm sạc mà không lên đèn gì hết,101,specific,0,1
+q121,test,synthetic,1,lấy lại giúp file excel hôm qua bị ghi đè,116,specific,0,1
+q122,dev,synthetic,1,lỡ bấm vào link trong email lạ rồi,114,specific,0,1
+q123,dev,synthetic,1,lỡ xóa file báo cáo trên ổ chung,116,specific,0,1
+q124,dev,synthetic,1,mai mình xin nghỉ phép được không,0,cross_dept,0,1
+q125,dev,synthetic,1,mail của mình báo hộp thư đầy,105,specific,0,1
+q126,dev,synthetic,1,mang cham qua khong vao duoc trang noi bo,115,variant,0,1
+q127,dev,synthetic,1,may quet handheld bao loi khong tim thay ma,109,variant,0,1
+q128,dev,synthetic,1,màn hình bị sọc ngang,112,specific,0,1
+q129,test,synthetic,1,máy hiện quảng cáo lạ liên tục,114,specific,0,1
+q130,dev,synthetic,1,máy in tem in mờ quét không được,108,variant,0,1
+q131,dev,synthetic,1,máy in tầng 2 bị kẹt giấy,107,specific,0,1
+q132,test,synthetic,1,máy tính có vấn đề,0,vague,1,1
+q133,test,synthetic,1,outlook không gửi được mail từ sáng,105,specific,0,1
+q134,test,synthetic,1,phòng mình có nhân viên mới cần tạo user máy tính,104,specific,0,1
+q135,dev,synthetic,1,printer khong in duoc gi het,107,variant,0,1
+q136,dev,synthetic,1,tao tai khoan dang nhap cho nv moi vao lam,104,variant,0,1
+q137,dev,synthetic,1,tem barcode in ra bị lệch,108,specific,0,1
+q138,test,synthetic,1,tài khoản bị khóa do nhập sai pass nhiều lần,102,variant,0,1
+q139,dev,synthetic,1,tôi bị lỗi,0,vague,0,1
+q140,dev,synthetic,1,tôi không quên mật khẩu đâu chỉ cần cài phần mềm đọc PDF,113,variant,0,1
+q141,test,synthetic,1,tôi muốn nói chuyện với nhân viên IT,0,human_request,0,1
+q142,dev,synthetic,1,wifi phòng họp chập chờn,115,specific,0,1
+q143,dev,synthetic,1,xin quyền duyệt PO trên ERP,110,specific,1,1
+q144,dev,synthetic,1,đề xuất mua laptop cho phòng kế toán,111,specific,0,1
+q145,dev,synthetic,2,cho mình gặp chị HR,0,human_request,0,1
+q146,dev,synthetic,2,cho mình hỏi chút,0,vague,0,1
+q147,dev,synthetic,2,con mình ốm mình xin nghỉ 2 ngày,204,specific,1,1
+q148,dev,synthetic,2,công ty có chế độ du lịch hằng năm không,206,specific,0,1
+q149,test,synthetic,2,giấy nghỉ ốm nộp cho ai,204,specific,0,1
+q150,dev,synthetic,2,khi nào có phiếu lương tháng này,205,specific,0,1
+q151,dev,synthetic,2,luong tang ca tinh the nao,205,variant,0,1
+q152,dev,synthetic,2,máy in hết mực rồi,0,cross_dept,0,1
+q153,dev,synthetic,2,nghi om co duoc huong bhxh khong,204,variant,1,1
+q154,dev,synthetic,2,nghỉ sinh được bao lâu,202,specific,0,1
+q155,dev,synthetic,2,nội quy giờ làm việc thế nào,206,specific,0,1
+q156,dev,synthetic,2,quên mật khẩu máy tính,0,cross_dept,0,1
+q157,dev,synthetic,2,sổ bhxh của mình bị sai tên,201,specific,0,1
+q158,dev,synthetic,2,tháng này lương bị trừ sai,205,specific,0,1
+q159,dev,synthetic,2,toi muon xin nghi phep 3 ngay,203,variant,0,1
+q160,test,synthetic,2,tra cuu qua trinh dong bao hiem,201,variant,0,1
+q161,test,synthetic,2,tôi muốn khiếu nại trưởng bộ phận,0,out_of_scope,0,1
+q162,test,synthetic,2,vợ mình sắp sinh mình có được nghỉ không,202,specific,1,1
+q163,dev,synthetic,2,đơn xin nghỉ phép nộp cho ai,203,specific,0,1

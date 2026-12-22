@@ -1,0 +1,20 @@
+# Bí mật
+app/config.local.php
+.env
+
+# Dữ liệu thật (chưa ẩn danh) - không bao giờ commit
+data/raw/
+
+# File tải lên của người dùng
+app/uploads/manual/*
+app/uploads/quality_manual/*
+!app/uploads/manual/.gitkeep
+!app/uploads/quality_manual/.gitkeep
+
+# Linh tinh
+*.rar
+*.7z
+__pycache__/
+
+# Log tạm
+results/docker_test*.log

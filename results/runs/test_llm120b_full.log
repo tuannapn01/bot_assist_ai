@@ -1,0 +1,72 @@
+q001 OK    gold=0   pred=0   llm                846ms Dữ liệu này bạn lấy từ đâu?
+q003 OK    gold=301 pred=301 llm                972ms Helo
+q006 SAI   gold=301 pred=0   llm                947ms Hiii
+q028 OK    gold=301 pred=301 llm                736ms hi anh
+q030 OK    gold=101 pred=101 llm                747ms không lên máy
+  [q032] 429, đợi 6s (lần 1)
+q032 OK    gold=111 pred=111 llm               1033ms mua máy
+  [q037] 429, đợi 6s (lần 1)
+q037 OK    gold=102 pred=102 llm                827ms máy mình không đăng nhập được mật khẩu
+q040 OK    gold=101 pred=101 llm                627ms máy tôi bật không lên
+  [q041] 429, đợi 6s (lần 1)
+q041 OK    gold=101 pred=101 llm                749ms máy tôi không lên máy, vui lòng giúp tôi nhé!
+  [q047] 429, đợi 6s (lần 1)
+q047 SAI   gold=112 pred=0   llm                677ms nhờ bạn sửa máy
+  [q049] 429, đợi 9s (lần 1)
+q049 OK    gold=0   pred=0   llm                448ms test yêu cầu
+  [q050] 429, đợi 6s (lần 1)
+q050 OK    gold=0   pred=0   llm                465ms thắc mắc về bảo hiểm xã hội
+  [q051] 429, đợi 6s (lần 1)
+q051 OK    gold=0   pred=0   llm                393ms tôi cần hỗ trợ gấp
+q053 OK    gold=0   pred=0   llm                433ms tôi kiểm tra rồi mà không được
+  [q063] 429, đợi 7s (lần 1)
+q063 OK    gold=201 pred=201 llm                942ms Tôi cần hỏi về bảo hiểm xã hội, giúp tôi nhé!
+  [q068] 429, đợi 8s (lần 1)
+q068 OK    gold=205 pred=205 llm                888ms Tôi muốn kiểm tra lương
+  [q070] 429, đợi 8s (lần 1)
+q070 OK    gold=201 pred=201 llm                906ms Tôi đang thắt mắc về bảo hiểm xã hội
+  [q073] 429, đợi 8s (lần 1)
+q073 OK    gold=301 pred=301 llm               1182ms chào bạn yêu
+  [q076] 429, đợi 7s (lần 1)
+q076 OK    gold=301 pred=301 llm                618ms hello
+  [q084] 429, đợi 6s (lần 1)
+q084 OK    gold=202 pred=202 llm                713ms mình mới có thai mình hỏi về chế đội thai sản ạ
+q090 OK    gold=0   pred=0   llm                633ms tôi cần người trả lời trưc tiếp
+  [q096] 429, đợi 6s (lần 1)
+q096 OK    gold=201 pred=201 llm                802ms tôi muốn hỏi về bảo hiểm xã hội ạ
+  [q097] 429, đợi 7s (lần 1)
+q097 OK    gold=201 pred=201 llm                937ms tôi muốn hỏi về bảo hiểm xã hội.
+  [q101] 429, đợi 8s (lần 1)
+q101 OK    gold=201 pred=201 llm                742ms tôi thắc mắc về bảo hiểm xã hội, giúp tôi nhé
+  [q105] 429, đợi 8s (lần 1)
+q105 OK    gold=301 pred=301 llm               1009ms xin chào bạn
+  [q107] 429, đợi 6s (lần 1)
+q107 OK    gold=0   pred=0   llm                639ms ákfbnsadakfbsakjfbasasf
+  [q116] 429, đợi 6s (lần 1)
+q116 SAI   gold=114 pred=0   llm                507ms file trong máy tự đổi đuôi không mở được
+  [q117] 429, đợi 10s (lần 1)
+q117 OK    gold=102 pred=102 llm                918ms forgot my password
+q120 OK    gold=101 pred=101 llm                638ms laptop cắm sạc mà không lên đèn gì hết
+  [q121] 429, đợi 7s (lần 1)
+q121 OK    gold=116 pred=116 llm                724ms lấy lại giúp file excel hôm qua bị ghi đè
+  [q129] 429, đợi 7s (lần 1)
+q129 OK    gold=114 pred=114 llm                924ms máy hiện quảng cáo lạ liên tục
+  [q132] 429, đợi 7s (lần 1)
+q132 OK    gold=0   pred=0   llm                738ms máy tính có vấn đề
+  [q133] 429, đợi 7s (lần 1)
+q133 OK    gold=105 pred=105 llm                939ms outlook không gửi được mail từ sáng
+  [q134] 429, đợi 7s (lần 1)
+  [q134] 429, đợi 6s (lần 2)
+  [q134] 429, đợi 6s (lần 3)
+q134 OK    gold=104 pred=104 llm                788ms phòng mình có nhân viên mới cần tạo user máy tính
+  [q138] 429, đợi 11s (lần 1)
+q138 OK    gold=102 pred=102 llm                645ms tài khoản bị khóa do nhập sai pass nhiều lần
+q141 OK    gold=0   pred=0   llm                958ms tôi muốn nói chuyện với nhân viên IT
+  [q149] 429, đợi 6s (lần 1)
+q149 OK    gold=204 pred=204 llm                810ms giấy nghỉ ốm nộp cho ai
+  [q160] 429, đợi 6s (lần 1)
+q160 OK    gold=201 pred=201 llm                721ms tra cuu qua trinh dong bao hiem
+q161 OK    gold=0   pred=0   llm                503ms tôi muốn khiếu nại trưởng bộ phận
+  [q162] 429, đợi 6s (lần 1)
+q162 SAI   gold=202 pred=0   llm                851ms vợ mình sắp sinh mình có được nghỉ không
+Xong test_llm120b_full: thêm 40 câu -> C:\xampp\htdocs\bot_assist_ai/results/runs/test_llm120b_full.jsonl

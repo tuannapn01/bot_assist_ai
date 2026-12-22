@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#334155;stroke-width:1.4;rx:8}
+      .ai{fill:#eef2ff;stroke:#4f46e5}
+      .rule{fill:#fff7ed;stroke:#ea580c}
+      .data{fill:#f0fdf4;stroke:#16a34a}
+      .ext{fill:#f8fafc;stroke:#64748b;stroke-dasharray:5 4}
+      .t{font-weight:600;fill:#0f172a}
+      .s{fill:#475569;font-size:11.5px}
+      .ln{stroke:#475569;stroke-width:1.4;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1100" height="640" fill="#ffffff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="18" class="t">bot_assist_ai: kiến trúc và luồng xử lý end-to-end</text>
+
+  <!-- Kênh -->
+  <rect x="20" y="70" width="170" height="70" class="box ext"/>
+  <text x="105" y="98" text-anchor="middle" class="t">Nhân viên các phòng</text>
+  <text x="105" y="118" text-anchor="middle" class="s">nhắn LINE / Zalo OA</text>
+  <rect x="20" y="170" width="170" height="60" class="box ext"/>
+  <text x="105" y="196" text-anchor="middle" class="t">Web demo / hệ thống khác</text>
+  <text x="105" y="214" text-anchor="middle" class="s">demo.php</text>
+
+  <!-- Entry points -->
+  <rect x="230" y="70" width="160" height="70" class="box"/>
+  <text x="310" y="98" text-anchor="middle" class="t">webhook.php</text>
+  <text x="310" y="118" text-anchor="middle" class="s">xác thực chữ ký, tạo ticket</text>
+  <rect x="230" y="170" width="160" height="60" class="box"/>
+  <text x="310" y="196" text-anchor="middle" class="t">api/match.php</text>
+  <text x="310" y="214" text-anchor="middle" class="s">JSON API, không tạo ticket</text>
+  <path d="M190 105 H228" class="ln"/>
+  <path d="M190 200 H228" class="ln"/>
+
+  <!-- Pipeline -->
+  <rect x="425" y="55" width="650" height="330" class="box" style="fill:#fbfdff"/>
+  <text x="440" y="78" class="t">ai_pipeline.php: ai_decide()</text>
+  <rect x="440" y="95" width="140" height="80" class="box rule"/>
+  <text x="510" y="120" text-anchor="middle" class="t">[1] Luật chặn</text>
+  <text x="510" y="140" text-anchor="middle" class="s">ảnh/sticker, "gặp nhân viên",</text>
+  <text x="510" y="156" text-anchor="middle" class="s">"ticket" → chuyển người</text>
+  <rect x="605" y="95" width="140" height="80" class="box ai"/>
+  <text x="675" y="120" text-anchor="middle" class="t">[2] BM25 xếp hạng</text>
+  <text x="675" y="140" text-anchor="middle" class="s">bỏ dấu + bigram âm tiết</text>
+  <text x="675" y="156" text-anchor="middle" class="s">full: mọi tài liệu · topk: K=5</text>
+  <rect x="770" y="95" width="140" height="80" class="box ai"/>
+  <text x="840" y="120" text-anchor="middle" class="t">[3] LLM chọn</text>
+  <text x="840" y="140" text-anchor="middle" class="s">Groq gpt-oss-120b</text>
+  <text x="840" y="156" text-anchor="middle" class="s">temp 0, seed 42, JSON</text>
+  <rect x="935" y="95" width="125" height="80" class="box ai"/>
+  <text x="997" y="120" text-anchor="middle" class="t">[4] Kiểm tra</text>
+  <text x="997" y="140" text-anchor="middle" class="s">ID phải nằm trong</text>
+  <text x="997" y="156" text-anchor="middle" class="s">danh sách đã gửi</text>
+  <path d="M580 135 H603" class="ln"/><path d="M745 135 H768" class="ln"/><path d="M910 135 H933" class="ln"/>
+  <path d="M390 105 Q410 105 438 125" class="ln"/><path d="M390 200 Q410 200 438 150" class="ln"/>
+
+  <rect x="770" y="215" width="290" height="62" class="box rule"/>
+  <text x="915" y="240" text-anchor="middle" class="t">[5] Dự phòng: so khớp từ khóa</text>
+  <text x="915" y="259" text-anchor="middle" class="s">khi LLM lỗi / timeout / model bị gỡ / 429</text>
+  <path d="M840 175 V213" class="ln dash"/>
+
+  <rect x="440" y="300" width="300" height="70" class="box"/>
+  <text x="590" y="326" text-anchor="middle" class="t">Quyết định</text>
+  <text x="590" y="346" text-anchor="middle" class="s">trả lời bằng tài liệu đã duyệt  hoặc  matched_id = 0</text>
+  <text x="590" y="362" text-anchor="middle" class="s">→ chuyển nhân viên (human-in-the-loop)</text>
+  <path d="M997 175 V290 Q997 335 742 335" class="ln"/>
+  <path d="M510 175 V298" class="ln"/>
+
+  <!-- Outputs -->
+  <rect x="230" y="420" width="200" height="75" class="box"/>
+  <text x="330" y="447" text-anchor="middle" class="t">Trả lời LINE (reply token)</text>
+  <text x="330" y="467" text-anchor="middle" class="s">miễn phí, không tốn hạn mức</text>
+  <text x="330" y="483" text-anchor="middle" class="s">500 tin/tháng</text>
+  <rect x="460" y="420" width="220" height="75" class="box"/>
+  <text x="570" y="447" text-anchor="middle" class="t">Ticket + gán nhân viên</text>
+  <text x="570" y="467" text-anchor="middle" class="s">xoay vòng / tự nhận, dashboard,</text>
+  <text x="570" y="483" text-anchor="middle" class="s">báo cáo hiệu suất + "Làm thay"</text>
+  <path d="M520 370 Q400 395 340 418" class="ln"/>
+  <path d="M590 370 V418" class="ln"/>
+
+  <!-- Data -->
+  <rect x="720" y="420" width="170" height="75" class="box data"/>
+  <text x="805" y="447" text-anchor="middle" class="t">MySQL / MariaDB</text>
+  <text x="805" y="467" text-anchor="middle" class="s">documents (kho tài liệu)</text>
+  <text x="805" y="483" text-anchor="middle" class="s">tickets, staff, departments</text>
+  <rect x="910" y="420" width="165" height="75" class="box data"/>
+  <text x="992" y="447" text-anchor="middle" class="t">ai_logs</text>
+  <text x="992" y="467" text-anchor="middle" class="s">mọi quyết định, độ trễ,</text>
+  <text x="992" y="483" text-anchor="middle" class="s">token, lỗi, feedback 👍👎</text>
+  <path d="M760 418 V280 Q760 250 700 180" class="ln dash"/>
+  <path d="M740 360 Q900 380 960 418" class="ln dash"/>
+
+  <rect x="910" y="530" width="165" height="70" class="box"/>
+  <text x="992" y="556" text-anchor="middle" class="t">ai_monitor.php</text>
+  <text x="992" y="576" text-anchor="middle" class="s">KPI, cảnh báo, drift,</text>
+  <text x="992" y="592" text-anchor="middle" class="s">api/health.php</text>
+  <path d="M992 495 V528" class="ln"/>
+
+  <!-- Offline eval -->
+  <rect x="20" y="515" width="600" height="110" class="box ext"/>
+  <text x="35" y="538" class="t">Offline: đánh giá và cải tiến</text>
+  <text x="35" y="558" class="s">prepare_real.py (ẩn danh) → nhãn thật + câu mô phỏng → build_eval_set.py</text><text x="35" y="575" class="s">163 câu: dev 123 / test 40, phân tầng, seed 42</text>
+  <text x="35" y="592" class="s">run_eval.php gọi đúng ai_decide() của app → runs/*.jsonl → analyze.py</text>
+  <text x="35" y="609" class="s">So sánh: từ khóa · BM25 + ngưỡng · LLM 20b / 120b · prompt v1 / v2 · full / top-K</text>
+  <path d="M620 575 H905" class="ln dash"/>
+  <text x="762" y="567" text-anchor="middle" class="s">chọn cấu hình triển khai</text>
+</svg>

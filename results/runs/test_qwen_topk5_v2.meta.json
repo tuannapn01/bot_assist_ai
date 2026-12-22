@@ -1,0 +1,17 @@
+{
+    "run": "test_qwen_topk5_v2",
+    "split": "test",
+    "n_items": 40,
+    "options": {
+        "method": "pipeline",
+        "model": "qwen\/qwen3.8-27b",
+        "context": "topk",
+        "top_k": 5,
+        "prompt_version": "v2",
+        "bm25_threshold": 3
+    },
+    "temperature": 0,
+    "seed": 42,
+    "started_at": "2026-12-22T10:25:39+07:00",
+    "php": "8.0.28"
+}

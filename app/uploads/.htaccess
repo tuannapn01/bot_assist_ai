@@ -1,0 +1,5 @@
+# An toàn thêm: dù hệ thống chỉ cho upload .pdf/.doc/.docx/.xls/.xlsx, chặn hẳn việc chạy PHP
+# trong thư mục này để phòng trường hợp có file lạ lọt vào đây bằng cách nào khác.
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+    Require all denied
+</FilesMatch>

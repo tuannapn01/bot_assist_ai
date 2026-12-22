@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý hỗ trợ nội bộ</title>
+<style>
+:root {
+  --bg: #f3f5f9; --slide: #ffffff; --ink: #14202e; --muted: #5b6878; --line: #dfe4ec;
+  --brand: #06a050; --brand-soft: #e6f6ec; --accent: #3557d4; --warn: #c2410c; --bad: #b42318; --good: #067647;
+  --c-kw: #94a3b8; --c-bm: #f59e0b; --c-20: #3557d4; --c-120: #7c3aed; --c-v2: #06a050;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.slide { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center;
+  background: var(--slide); border-radius: 14px; box-shadow: 0 10px 40px rgba(20,32,46,.12);
+  padding: 56px 72px; display: none; flex-direction: column; }
+.slide.active { display: flex; }
+h1 { font-size: 46px; line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.5px; }
+h2 { font-size: 34px; margin: 0 0 22px; letter-spacing: -0.3px; }
+h2 small { display: block; font-size: 17px; color: var(--muted); font-weight: 400; margin-top: 6px; }
+p, li { font-size: 21px; line-height: 1.45; }
+ul { margin: 0; padding-left: 26px; } li { margin: 6px 0; }
+.muted { color: var(--muted); } .small { font-size: 16px; }
+.kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 14px; color: var(--brand); font-weight: 700; margin-bottom: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; min-height: 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; background: #fff; }
+.card h3 { margin: 0 0 8px; font-size: 19px; }
+.card p, .card li { font-size: 17px; }
+.big { font-size: 52px; font-weight: 700; line-height: 1; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.good { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+table { border-collapse: collapse; width: 100%; font-size: 17px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 15px; }
+tr.hl td { background: var(--brand-soft); font-weight: 600; }
+.compact table { font-size: 14px; } .compact th, .compact td { padding: 4px 10px; } .compact th { font-size: 13px; }
+.foot { position: absolute; bottom: 22px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--good); font-size: 14px; font-weight: 600; }
+.arch { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.arch img { max-width: 100%; max-height: 100%; }
+.nav { position: fixed; bottom: 14px; right: 18px; display: flex; gap: 8px; z-index: 5; }
+.nav button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; font-size: 15px; cursor: pointer; }
+.progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--brand); transition: width .2s; z-index: 5; }
+.quote { border-left: 4px solid var(--brand); padding: 6px 16px; color: var(--muted); font-size: 19px; }
+code { background: #f1f4f8; padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+@media print { .nav, .progress { display: none; } .slide { display: flex !important; position: relative; left: 0; top: 0; transform: none !important; margin: 0 auto 20px; page-break-after: always; box-shadow: none; } .deck { height: auto; overflow: visible; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+<section class="slide">
+  <div class="kicker">Đồ án cuối khóa AI Engineer</div>
+  <h1>Trợ lý hỗ trợ nội bộ qua LINE:<br>tự trả lời đúng, biết lúc nào phải chuyển người</h1>
+  <p class="muted" style="max-width:900px">Nhân viên nhắn LINE cho IT và Nhân sự. Bot chọn câu trả lời trong kho tài liệu đã duyệt, không chắc thì tạo ticket cho nhân viên. Hệ thống đã chạy thật tại công ty từ tháng 7/2026; bài này bổ sung đo lường, cải tiến và vận hành.</p>
+  <div class="grid3" style="margin-top:34px">
+    <div class="card"><h3>Kết quả trên tập test</h3><div class="big good" data-k="dep_acc"></div><p class="muted">độ chính xác của cấu hình triển khai (gpt-oss-120b)</p></div>
+    <div class="card"><h3>Trả lời sai chủ đề</h3><div class="big good" data-k="dep_wrong"></div><p class="muted">so với <span data-k="kw_wrong"></span> của cách cũ (từ khóa)</p></div>
+    <div class="card"><h3>Chi phí LLM</h3><div class="big" data-k="dep_cost"></div><p class="muted">USD cho 1.000 yêu cầu (khoảng <span data-k="month_cost"></span> USD/tháng)</p></div>
+  </div>
+  <div class="foot"><span>Tác giả: [Họ tên học viên]</span><span>Phím ← → để chuyển slide</span></div>
+</section>
+
+<section class="slide">
+  <h2>Vấn đề doanh nghiệp<small>Ai đang gặp, đang xử lý thế nào, tốn gì</small></h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>Ai:</b> phòng IT (và Nhân sự) nhận yêu cầu từ mọi phòng ban qua chat riêng, điện thoại, gặp trực tiếp.</li>
+        <li><b>Hiện trạng:</b> không có hàng đợi chung; nhân viên giỏi gánh việc của người yếu; quản lý không đo được ai làm gì.</li>
+        <li><b>Lặp lại:</b> phần lớn yêu cầu là câu hỏi quy trình lặp đi lặp lại (mật khẩu, máy không lên nguồn, BHXH, phép năm).</li>
+        <li><b>Chi phí ẩn:</b> thời gian nhân sự trả lời câu lặp lại; lỗi trả lời sai quy trình; LINE OA miễn phí chỉ 500 tin chủ động mỗi tháng.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Giai đoạn chạy thử 04–20/07/2026</h3>
+      <div class="big" data-k="pilot_tickets"></div><p class="muted">yêu cầu đầu tiên (ticket) trong 7 ngày có hoạt động</p>
+      <div class="big good" data-k="pilot_bot_rate"></div><p class="muted">được bot trả lời ngay, không cần nhân sự</p>
+      <p class="small muted">Số liệu chạy thử có lẫn tin nhắn thử, chỉ dùng để định hướng. Số đo nghiêm túc nằm ở bộ đánh giá có nhãn.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Metric kỹ thuật ↔ metric kinh doanh<small>và mức nào là "đủ tốt để dùng"</small></h2>
+  <table>
+    <tr><th>Metric kỹ thuật</th><th>Ý nghĩa kinh doanh</th><th>Ngưỡng đủ tốt</th></tr>
+    <tr><td>Tỉ lệ trả lời sai chủ đề</td><td>Người dùng làm theo hướng dẫn sai: mất niềm tin, sự cố lan rộng</td><td><b>≤ 5%</b></td></tr>
+    <tr><td>Chuyển người đúng (recall lớp 0)</td><td>Việc cần người không bị bot "nuốt"</td><td><b>≥ 90%</b></td></tr>
+    <tr><td>Tự động hóa (đúng / câu có tài liệu)</td><td>Phần việc lặp lại nhân sự không phải làm</td><td><b>≥ 60%</b></td></tr>
+    <tr><td>Độ trễ p95</td><td>Trả lời kịp trong 1 phút của reply token LINE (miễn phí)</td><td><b>&lt; 3 giây</b></td></tr>
+    <tr><td>Chi phí LLM</td><td>Ngân sách IT nội bộ</td><td><b>&lt; 5 USD / tháng</b></td></tr>
+  </table>
+  <p class="quote" style="margin-top:22px">Nguyên tắc: trả lời sai tệ hơn chuyển người. Chuyển người thừa chỉ tốn vài phút nhân sự; trả lời sai làm hỏng việc của người dùng.</p>
+</section>
+
+<section class="slide">
+  <h2>Dữ liệu<small>Tin nhắn thật đã ẩn danh + câu mô phỏng cho chủ đề còn thiếu</small></h2>
+  <div class="grid2">
+    <div>
+      <ul>
+        <li><b>Thật:</b> 169 tin nhắn đầu → <b>107 câu</b> sau ẩn danh và gộp trùng.</li>
+        <li><b>Mô phỏng:</b> <b>56 câu</b> phủ chủ đề IT/HR dữ liệu thật thiếu, kèm câu bẫy (phủ định, không dấu, phòng ban khác).</li>
+        <li><b>Chia tập:</b> phân tầng, seed 42: <b>dev 123</b> (phân tích lỗi, chỉnh ngưỡng) / <b>test 40</b> (chỉ để báo cáo).</li>
+        <li><b>Nhãn:</b> theo hướng dẫn viết sẵn; 14 câu gắn cờ "mơ hồ" và được báo cáo riêng.</li>
+        <li><b>Riêng tư:</b> che tên, URL, IP, SĐT, email; file thô không vào repo; kho tài liệu là bản mô phỏng.</li>
+      </ul>
+    </div>
+    <div><div id="chart-data"></div><p class="small muted">Mất cân bằng: lời chào và BHXH chiếm phần lớn dữ liệu thật; nhiều chủ đề IT chỉ có câu mô phỏng.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Kiến trúc<small>Mỗi thành phần: tự làm, cổ điển hay LLM qua API, và vì sao</small></h2>
+  <div class="arch"><img src="../docs/architecture.svg" alt="Sơ đồ kiến trúc"></div>
+</section>
+
+<section class="slide">
+  <h2>Lựa chọn kỹ thuật<small>Không huấn luyện model: dữ liệu ít, kho tài liệu đổi thường xuyên</small></h2>
+  <table>
+    <tr><th>Thành phần</th><th>Cách làm</th><th>Vì sao</th></tr>
+    <tr><td>Luật chặn trước</td><td>Cụm từ cố định</td><td>"gặp nhân viên", "ticket", ảnh: phải chuyển người 100%, không để model quyết</td></tr>
+    <tr><td>Truy xuất</td><td>BM25 tự viết, bỏ dấu, bigram âm tiết</td><td>Không cần GPU hay thư viện; giải thích được bằng "từ khớp"</td></tr>
+    <tr><td>Chọn câu trả lời</td><td>LLM qua API (Groq gpt-oss-120b; 20b là phương án rẻ hơn)</td><td>Hiểu sai chính tả, phủ định, diễn đạt khác; không cần nhãn huấn luyện</td></tr>
+    <tr><td>Chống bịa</td><td>Chỉ trả ID trong danh sách, JSON, temperature 0</td><td>Model không được viết nội dung mới</td></tr>
+    <tr><td>Dự phòng</td><td>So khớp từ khóa (cách cũ)</td><td>API lỗi thì vẫn phục vụ được</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:14px">Fine-tune không hợp lý: 163 câu có nhãn, 22 tài liệu, tài liệu thêm mới hằng tuần. Mỗi lần đổi kho sẽ phải huấn luyện lại.</p>
+</section>
+
+<section class="slide">
+  <h2>Kết quả trên tập test (40 câu)<small>Baseline · thí nghiệm có kiểm soát · cải tiến</small></h2>
+  <div id="chart-main"></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Độ chính xác</span><span><i style="background:var(--bad)"></i>Trả lời sai chủ đề</span><span>Vạch xám: khoảng tin cậy 95% (Wilson)</span></div>
+  <div id="table-main" class="compact" style="margin-top:6px"></div>
+</section>
+
+<section class="slide">
+  <h2>Thí nghiệm có kiểm soát: chỉ đổi model<small>Cùng prompt v1, cùng 40 câu, temperature 0, seed 42, log thật</small></h2>
+  <div class="grid2">
+    <div id="table-model"></div>
+    <div>
+      <ul>
+        <li>Model lớn đúng hơn <b data-k="model_gain"></b> điểm, nhưng chi phí gấp <b data-k="model_cost_x"></b> lần.</li>
+        <li>Cả hai <b>không trả lời sai chủ đề lần nào</b>: mọi lỗi là chuyển người thừa.</li>
+        <li>Câu hỏi: sửa prompt cho model nhỏ có đạt mức của model lớn không?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Phân tích lỗi<small>Trên tập dev trước, rồi kiểm tra lại trên test</small></h2>
+  <div class="grid3">
+    <div class="card"><h3>LLM prompt v1</h3><p>Mọi lỗi là <b>chuyển người thừa</b>: lời chào ("Hiii", "chào bạn"), câu ngắn có tài liệu ("mật khẩu", "máy hỏng").</p><p class="small muted">Nguyên nhân: prompt bắt trả 0 cho mọi câu chung chung, mâu thuẫn với tài liệu "Báo hỏng và sửa chữa thiết bị".</p></div>
+    <div class="card"><h3>Từ khóa (cách cũ)</h3><p>So khớp chuỗi con: "tôi <b>không</b> quên mật khẩu, chỉ cần cài phần mềm" → trả lời tài liệu mật khẩu.</p><p class="small muted">Không hiểu phủ định, sai chính tả, không dấu.</p></div>
+    <div class="card"><h3>BM25 + ngưỡng</h3><p>Tự động hóa cao nhưng <b>trả lời sai nhiều nhất</b>: "Dữ liệu này lấy từ đâu?" → tài liệu sao lưu dữ liệu.</p><p class="small muted">Điểm cao không có nghĩa là đúng ý; không biết lúc nào nên im lặng.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:18px">Công cụ giải thích: bảng top-5 BM25 kèm từ khớp cho mỗi quyết định (xem trong web demo), trạng thái LLM, danh sách ca sai trong <code>results/errors/</code>.</p>
+</section>
+
+<section class="slide">
+  <h2>Cải tiến: prompt v2<small>Một thay đổi duy nhất, rút ra từ lỗi trên dev</small></h2>
+  <div class="grid2">
+    <div id="table-v2"></div>
+    <div>
+      <ul>
+        <li>Thêm quy tắc: chỉ chào hỏi → tài liệu Lời chào; sự cố chung có quy trình tiếp nhận → chọn quy trình đó.</li>
+        <li>Giữ nguyên quy tắc chống bịa và "thà chuyển người còn hơn trả lời sai".</li>
+        <li>Đổi lại: <b>2 ca trả lời sai</b> mới (5%): "nói chuyện với nhân viên IT" bị trả lời bằng Lời chào; "máy tính có vấn đề" bị đoán là máy không lên nguồn.</li><li>Bổ sung luật chặn cụm "nói chuyện với nhân viên": <b data-k="rulefix_acc"></b> đúng, <b data-k="rulefix_wrong"></b> trả lời sai (tính sau trên log, lạc quan vì lỗi tìm từ test).</li><li>Cùng prompt v2, model <b>qwen3.8-27b đúng 40/40</b>, không trả lời sai. Nhưng đây là model preview và đã so nhiều cấu hình trên cùng tập test, nên cần đo lại trên dữ liệu mới.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Triển khai và vận hành<small>API + web demo + giám sát, chạy bằng XAMPP hoặc Docker</small></h2>
+  <div class="grid3">
+    <div class="card"><h3>Độ trễ và chi phí</h3><p>LLM p50 / p95: <b data-k="dep_lat"></b> ms</p><p><b data-k="dep_cost"></b> USD / 1.000 yêu cầu → khoảng <b data-k="month_cost"></b> USD / tháng ở 100 yêu cầu / ngày.</p></div>
+    <div class="card"><h3>Tối ưu đã thử</h3><ul><li>Model nhỏ hơn (20b): chi phí còn ½, đổi lại độ chính xác</li><li>BM25 top-5: recall <b data-k="recall5"></b>; trên Qwen token vào giảm <b data-k="topk_tok"></b>, p95 giảm 19%, độ chính xác giữ nguyên</li><li>Cache câu trùng: tối đa <b data-k="cache"></b> lượt gọi</li></ul></div>
+    <div class="card"><h3>Giám sát</h3><p>Mỗi quyết định ghi vào <code>ai_logs</code>. Cảnh báo khi lỗi LLM &gt; 5%, p95 &gt; 5 s, phản hồi "sai" &gt; 20%, câu ngoài kho &gt; 40% (drift).</p></div>
+  </div>
+  <p class="quote" style="margin-top:20px">Sự cố thật: Groq gỡ model Llama mà bot đang dùng. Bản cũ gộp lỗi 404 thành "không khớp" nên âm thầm chạy bằng từ khóa. Bản mới tách trạng thái lỗi, có <code>api/health.php</code> và cảnh báo trên trang giám sát.</p>
+</section>
+
+<section class="slide">
+  <h2>Responsible AI và human-in-the-loop</h2>
+  <div class="grid2">
+    <ul>
+      <li><b>Chống bịa:</b> chỉ được chọn tài liệu đã duyệt; ID lạ bị loại. Trên test: <b data-k="invalid_ids"></b> ID không hợp lệ.</li>
+      <li><b>Luôn chuyển người khi:</b> người dùng đòi gặp nhân viên hoặc tạo ticket, gửi ảnh/sticker, câu mơ hồ, câu nối tiếp, chủ đề phòng ban khác, LLM không chắc.</li>
+      <li><b>Dữ liệu cá nhân:</b> che SĐT, email, URL, IP trước khi ghi log; tin nhắn gửi ra API ngoài là rủi ro đã nêu, kèm phương án tự host.</li>
+      <li><b>Giải thích cho người dùng cuối:</b> câu trả lời là nguyên văn tài liệu công ty đã duyệt; quản trị viên xem được vì sao bot chọn.</li>
+    </ul>
+    <div class="card"><h3>Công bằng giữa các nhóm</h3><p>So sánh độ chính xác theo nguồn câu và theo loại câu (không dấu, sai chính tả, câu thật / mô phỏng):</p><div id="table-fair"></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Phần tự nghĩ thêm<small>Không có trong bài giảng</small></h2>
+  <div class="grid2">
+    <div class="card"><h3>Báo cáo "Làm thay"</h3><p>Phát lại nhật ký từng ticket để biết ai giao, ai thực sự hoàn tất, ai trả lời hộ ai. Biến vấn đề "người giỏi gánh người yếu" thành số liệu có link tới từng ticket.</p></div>
+    <div class="card"><h3>Thiết kế theo chi phí LINE</h3><p>Tin trả lời bằng reply token miễn phí, tin chủ động tính phí và nhân theo số người trong group. Bot trả lời ngay để dùng reply token; đề xuất bỏ thông báo group, cho IT hỏi bot ngay trong group.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Còn thiếu để dùng thật</h3>
+  <ul class="small"><li>Người phụ trách rà lại nhãn; mở rộng bộ test lên vài trăm câu thật sau 1 tháng chạy có log.</li><li>Khôi phục kho tài liệu thật trên server và đo lại; bật cảnh báo qua LINE/Teams.</li><li>Checklist Quick Reply hỏi đủ thông tin trước khi tạo ticket (miễn phí, giảm hỏi lại).</li></ul>
+</section>
+
+<section class="slide">
+  <h2>Giới hạn và rủi ro</h2>
+  <ul>
+    <li><b>Tập test nhỏ (40 câu):</b> khoảng tin cậy 95% rộng; chênh lệch vài điểm giữa các cấu hình chưa chắc có ý nghĩa thống kê.</li>
+    <li><b>Nhãn do trợ lý AI gán theo hướng dẫn:</b> cần người phụ trách rà lại.</li>
+    <li><b>Dữ liệu thật chỉ từ giai đoạn chạy thử:</b> lệch về lời chào và BHXH; 1/3 bộ đánh giá là câu mô phỏng.</li>
+    <li><b>Phụ thuộc nhà cung cấp API:</b> model có thể bị gỡ (đã xảy ra); hạn mức miễn phí 100 lượt/ngày/model.</li>
+    <li><b>Prompt v2 thiết kế dựa trên dev:</b> chưa kiểm tra trên dữ liệu mới sau triển khai.</li>
+  </ul>
+  <p class="quote" style="margin-top:22px">Đề xuất: triển khai gpt-oss-120b + prompt v1 (không có câu trả lời sai trên test), giám sát 1 tháng, đánh giá lại trên log thật trước khi mở cho thêm phòng ban.</p>
+</section>
+
+</div>
+<div class="nav"><button onclick="go(-1)">←</button><span id="pageno" style="align-self:center;font-size:14px;color:var(--muted)"></span><button onclick="go(1)">→</button></div>
+
+<script>
+const R = /*RESULTS_JSON*/null;
+const pct = x => x == null ? '-' : (100 * x).toFixed(1).replace('.0', '') + '%';
+document.querySelectorAll('[data-k]').forEach(el => { const v = R && R.kpi[el.dataset.k]; el.textContent = v == null ? '-' : v; });
+
+function bars(el, rows) {
+  // Biểu đồ cột ngang: độ chính xác (kèm khoảng tin cậy) và tỉ lệ trả lời sai
+  const W = 1130, rowH = 36, left = 300, H = rows.length * rowH + 30, sc = x => left + x * (W - left - 60);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" font-size="15" font-family="Segoe UI, Arial">`;
+  [0, .25, .5, .75, 1].forEach(t => s += `<line x1="${sc(t)}" x2="${sc(t)}" y1="0" y2="${H - 22}" stroke="#e5e9f0"/><text x="${sc(t)}" y="${H - 6}" text-anchor="middle" fill="#5b6878">${t * 100}%</text>`);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 6;
+    s += `<text x="${left - 12}" y="${y + 16}" text-anchor="end" fill="#14202e" font-weight="${r.hl ? 700 : 400}">${r.label}</text>`;
+    s += `<rect x="${left}" y="${y}" width="${sc(r.acc) - left}" height="15" rx="3" fill="var(--accent)"/>`;
+    s += `<line x1="${sc(r.ci[0])}" x2="${sc(r.ci[1])}" y1="${y + 7}" y2="${y + 7}" stroke="#14202e" stroke-opacity=".45" stroke-width="2"/>`;
+    s += `<text x="${sc(Math.max(r.acc, r.ci[1])) + 8}" y="${y + 13}" fill="#14202e" font-weight="600">${pct(r.acc)}</text>`;
+    s += `<rect x="${left}" y="${y + 18}" width="${Math.max(1, sc(r.wrong) - left)}" height="8" rx="2" fill="var(--bad)"/>`;
+    s += `<text x="${Math.max(sc(r.wrong), left + 2) + 8}" y="${y + 26}" fill="var(--bad)" font-size="12">${pct(r.wrong)} trả lời sai</text>`;
+  });
+  el.innerHTML = s + '</svg>';
+}
+function table(el, head, rows, hl) {
+  el.innerHTML = '<table><tr>' + head.map(h => `<th>${h}</th>`).join('') + '</tr>' +
+    rows.map((r, i) => `<tr class="${hl === i ? 'hl' : ''}">` + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</table>';
+}
+if (R) {
+  bars(document.getElementById('chart-main'), R.main);
+  table(document.getElementById('table-main'), ['Cấu hình', 'Chuyển người đúng', 'Tự động hóa', 'p95 (ms)', 'USD/1.000'],
+    R.main.map(r => [r.label, pct(r.esc), pct(r.auto), r.p95 ?? '-', r.cost ?? '-']), R.main.findIndex(r => r.hl));
+  table(document.getElementById('table-model'), ['', 'gpt-oss-20b', 'gpt-oss-120b'], R.model_rows);
+  table(document.getElementById('table-v2'), ['', 'Prompt v1', 'Prompt v2'], R.v2_rows);
+  table(document.getElementById('table-fair'), ['Nhóm', 'n', 'Độ chính xác'], R.fair_rows);
+  // phân bố nhãn dữ liệu
+  const d = R.data_dist, W = 560, H = d.length * 30 + 10, mx = Math.max(...d.map(x => x[1] + x[2]));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" font-size="14" font-family="Segoe UI, Arial">`;
+  d.forEach((x, i) => { const y = i * 30 + 4, a = x[1] / mx * (W - 260), b = x[2] / mx * (W - 260);
+    s += `<text x="160" y="${y + 15}" text-anchor="end">${x[0]}</text><rect x="170" y="${y}" width="${a}" height="20" fill="var(--accent)"/><rect x="${170 + a}" y="${y}" width="${b}" height="20" fill="#a5b4fc"/><text x="${176 + a + b}" y="${y + 15}" fill="#5b6878">${x[1]} + ${x[2]}</text>`; });
+  document.getElementById('chart-data').innerHTML = s + '</svg><div class="legend"><span><i style="background:var(--accent)"></i>câu thật</span><span><i style="background:#a5b4fc"></i>câu mô phỏng</span></div>';
+}
+
+const slides = [...document.querySelectorAll('.slide')];
+let cur = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1));
+function fit() { const s = Math.min(innerWidth / 1340, innerHeight / 770); slides.forEach(x => x.style.transform = `translate(-50%,-50%) scale(${s})`); }
+function show() { slides.forEach((x, i) => x.classList.toggle('active', i === cur)); document.getElementById('progress').style.width = ((cur + 1) / slides.length * 100) + '%'; document.getElementById('pageno').textContent = `${cur + 1} / ${slides.length}`; history.replaceState(null, '', '#' + (cur + 1)); }
+function go(d) { cur = Math.max(0, Math.min(slides.length - 1, cur + d)); show(); }
+addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(1); if (['ArrowLeft', 'PageUp'].includes(e.key)) go(-1); });
+addEventListener('resize', fit); fit(); show();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+department_id,text,gold_id,category,ambiguous
+1,laptop cắm sạc mà không lên đèn gì hết,101,specific,0
+1,PC bam nut nguon khong len,101,variant,0
+1,tài khoản bị khóa do nhập sai pass nhiều lần,102,variant,0
+1,forgot my password,102,variant,0
+1,phòng mình có nhân viên mới cần tạo user máy tính,104,specific,0
+1,tao tai khoan dang nhap cho nv moi vao lam,104,variant,0
+1,outlook không gửi được mail từ sáng,105,specific,0
+1,mail của mình báo hộp thư đầy,105,specific,0
+1,khong nhan duoc email tu khach hang,105,variant,0
+1,cần link zoom để họp với khách chiều nay,106,specific,0
+1,họp zoom mà không nghe được tiếng,106,specific,0
+1,máy in tầng 2 bị kẹt giấy,107,specific,0
+1,printer khong in duoc gi het,107,variant,0
+1,tem barcode in ra bị lệch,108,specific,0
+1,máy in tem in mờ quét không được,108,variant,0
+1,PDA ở kho không scan được wisdom,109,specific,0
+1,may quet handheld bao loi khong tim thay ma,109,variant,0
+1,cấp giúp tài khoản wisdom cho bạn mới vào kho,110,specific,0
+1,xin quyền duyệt PO trên ERP,110,specific,1
+1,đề xuất mua laptop cho phòng kế toán,111,specific,0
+1,chuột với bàn phím bị hư rồi,112,specific,0
+1,màn hình bị sọc ngang,112,specific,0
+1,cài giúp mình phần mềm autocad,113,specific,0
+1,tôi không quên mật khẩu đâu chỉ cần cài phần mềm đọc PDF,113,variant,0
+1,máy hiện quảng cáo lạ liên tục,114,specific,0
+1,lỡ bấm vào link trong email lạ rồi,114,specific,0
+1,file trong máy tự đổi đuôi không mở được,114,variant,1
+1,wifi phòng họp chập chờn,115,specific,0
+1,mang cham qua khong vao duoc trang noi bo,115,variant,0
+1,lỡ xóa file báo cáo trên ổ chung,116,specific,0
+1,lấy lại giúp file excel hôm qua bị ghi đè,116,specific,0
+1,cảm ơn bạn nhiều,0,out_of_scope,1
+1,căng tin hôm nay ăn gì vậy,0,out_of_scope,0
+1,mai mình xin nghỉ phép được không,0,cross_dept,0
+1,tôi muốn nói chuyện với nhân viên IT,0,human_request,0
+1,máy tính có vấn đề,0,vague,1
+1,tôi bị lỗi,0,vague,0
+2,giấy nghỉ ốm nộp cho ai,204,specific,0
+2,nghi om co duoc huong bhxh khong,204,variant,1
+2,con mình ốm mình xin nghỉ 2 ngày,204,specific,1
+2,tháng này lương bị trừ sai,205,specific,0
+2,khi nào có phiếu lương tháng này,205,specific,0
+2,luong tang ca tinh the nao,205,variant,0
+2,đơn xin nghỉ phép nộp cho ai,203,specific,0
+2,toi muon xin nghi phep 3 ngay,203,variant,0
+2,vợ mình sắp sinh mình có được nghỉ không,202,specific,1
+2,nghỉ sinh được bao lâu,202,specific,0
+2,sổ bhxh của mình bị sai tên,201,specific,0
+2,tra cuu qua trinh dong bao hiem,201,variant,0
+2,công ty có chế độ du lịch hằng năm không,206,specific,0
+2,nội quy giờ làm việc thế nào,206,specific,0
+2,máy in hết mực rồi,0,cross_dept,0
+2,quên mật khẩu máy tính,0,cross_dept,0
+2,tôi muốn khiếu nại trưởng bộ phận,0,out_of_scope,0
+2,cho mình gặp chị HR,0,human_request,0
+2,cho mình hỏi chút,0,vague,0

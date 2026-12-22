@@ -1,0 +1,5 @@
+.git
+results/runs
+data/raw
+app/config.local.php
+.env

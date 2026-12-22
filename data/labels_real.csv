@@ -1,0 +1,108 @@
+department_id,text,gold_id,category,ambiguous,n_occurrences
+1,hi,301,greeting,0,12
+1,test yêu cầu,0,noise,0,1
+1,Máy không lên nguồn LINE 45,101,specific,0,1
+1,Hiii,301,greeting,0,1
+1,hi anh,301,greeting,0,1
+1,hi đã sửa xong chưa?,0,followup,0,1
+1,Trss,0,noise,0,1
+1,Hi [TÊN],301,greeting,0,1
+1,hello IT giúp tôi việc này với,0,vague,0,1
+1,Helo,301,greeting,0,1
+1,Hi IT,301,greeting,0,1
+1,mật khẩu,102,specific,1,3
+1,quên mật khẩu,102,specific,0,3
+1,Tôi vẫn không tìm được tài liệu trên,0,followup,0,1
+1,máy hỏng,112,specific,1,2
+1,xin máy tính,111,specific,0,2
+1,Tôi vào web không được,115,specific,0,1
+1,mua máy,111,specific,0,1
+1,may khong len nguon,101,variant,0,1
+1,Hello,301,greeting,0,8
+1,Xin chào IT,301,greeting,0,1
+1,Tôi muốn thay đổi mật khẩu,102,specific,0,1
+1,Quy trình xin mua máy tính mới,111,specific,0,2
+1,Tôi không làm được,0,followup,0,1
+1,Máy không lên nguồn,101,specific,0,5
+1,Đổi mật khẩu máy,102,specific,0,1
+1,Vẫn không được,0,followup,0,1
+2,Hi,301,greeting,0,9
+2,tôi muốn hỏi chính sách bảo hiểm,201,specific,1,1
+2,Tôi cần người hỗ trợ,0,human_request,0,1
+2,Tôi muốn hỏi về các chế độ chính sách của công ty,206,specific,0,1
+2,Tôi muốn kiểm tra lương,205,specific,0,2
+2,Tôi còn bao nhiêu ngày nghỉ phép,203,specific,0,1
+2,thắc mắc về bảo hiểm xã hội,201,specific,0,6
+1,nhờ bạn sửa máy,112,specific,0,1
+1,thắc mắc về bảo hiểm xã hội,0,cross_dept,0,1
+1,Tôi muốn hỏi về bảo hiểm xã hội ạ,0,cross_dept,0,1
+1,máy tình tôi không lên nguồn,101,variant,0,1
+1,tôi cần sửa máy gấp,112,specific,0,1
+1,tạo giúp tôi ticket nehs,0,human_request,0,1
+2,Tôi cần sửa máy tính gấp,0,cross_dept,0,1
+2,tôi cần hỗ trợ gấp,0,vague,0,1
+2,hello,301,greeting,0,8
+2,xin hỏi về bảo hiểm xã hội,201,specific,0,1
+2,tôi cần người trả lời trưc tiếp,0,human_request,0,1
+1,tôi kiểm tra rồi mà không được,0,followup,0,1
+1,máy mình không lên nguồn,101,specific,0,1
+1,máy mình lỗi mật khẩu,102,specific,0,1
+1,máy mình không đăng nhập được mật khẩu,102,specific,0,1
+1,hello bạn,301,greeting,0,1
+1,máy mình bị lên nguồn,101,variant,1,1
+1,"máy mình bị lỗi không lên nguồn, bạn giúp mình với nhé!",101,specific,0,1
+2,hello bạn HR,301,greeting,0,2
+2,"tôi thắc mắc về bảo hiểm xã hội, giúp tôi nhé",201,specific,0,2
+2,hello bạn,301,greeting,0,1
+2,tạo ticket giúp tôi nhé,0,human_request,0,1
+2,giúp tôi sửa máy tính nhé,0,cross_dept,0,1
+2,hello bạn yêu,301,greeting,0,1
+2,hi bạn yêu,301,greeting,0,1
+2,chào bạn yêu,301,greeting,0,1
+1,giúp tôi cấp lại mật khẩu nhé IT,102,specific,0,2
+1,hello các bạn phòng IT nhé,301,greeting,0,1
+1,Máy tính tôi không lên nguồn hỗ trợ giúp tôi nhé,101,specific,0,2
+1,không lên máy,101,variant,1,1
+1,"máy tôi không lên máy, vui lòng giúp tôi nhé!",101,variant,0,1
+2,"Tôi cần hỏi về bảo hiểm xã hội, giúp tôi nhé!",201,specific,0,3
+2,giúp tôi thắc mắc về bảo hiểm xã hội,201,specific,0,1
+2,"Tôi cần hỏi về bảo hiểm xã hội, giúp tôi nhé! giúp tôi nhanh vì đang cần",201,specific,0,1
+2,Tôi đang thắt mắc về bảo hiểm xã hội,201,variant,0,1
+2,tạo giúp tôi ticket nhé,0,human_request,0,2
+2,tôi muốn hỏi về bảo hiểm xã hội.,201,specific,0,4
+2,tôi muốn hỏi về tiền lương,205,specific,0,1
+2,Tôi thắc mắc về bảo hiểm xã hội,201,specific,0,1
+2,hi hi hi thắc mắc về bảo hiểm xã hội hahaha,201,variant,0,1
+2,hi hr cho tôi hỏi về bao hiểm xã hội nhé,201,variant,0,1
+1,máy tôi không lên nguồn,101,specific,0,1
+2,ákfbnsadakfbsakjfbasasf,0,noise,0,1
+1,"Tôi quên mật khẩu rồi, xin hướng dẫn cấp lại",102,specific,0,1
+2,sdgdsfgdsfgsdg,0,noise,0,1
+2,tôi cần hỏi về bảo hiểm xã hội,201,specific,0,1
+2,bao hiểm xã hội,201,variant,0,1
+2,test bao hiểm xã hội,201,variant,1,1
+1,máy tôi bật không lên,101,variant,0,1
+2,tôi muốn hỏi về bảo hiểm xã hội ạ,201,specific,0,1
+2,Cho mình hỏi về bao hiểm xã hội nhé,201,variant,0,1
+2,xin chào,301,greeting,0,1
+2,hỏi về phép năm,203,specific,0,1
+1,tôi cần hỗ trợ gấp,0,vague,0,1
+2,tôi hỏi về chế độ thai sản ạ,202,specific,0,2
+2,mình mới có thai mình hỏi về chế đội thai sản ạ,202,variant,0,1
+1,mình muốn hỏi về thai sản,0,cross_dept,0,1
+1,cấp lại mật khẩu,102,specific,0,1
+2,tôi hỏi về bảo hiểm xã hội,201,specific,0,1
+2,tôi hỏi về ngày phép trong năm,203,specific,0,1
+2,tôi muốn hỏi về tổng số ngày phép trong năm của tôi,203,specific,0,1
+2,tôi hỏi về ngày nghỉ phép không phải chế độ chính sách cho người mang thai,203,variant,0,1
+2,[URL],0,noise,0,1
+1,Tôi cần bỗ trợ máy tính,0,vague,0,1
+1,Tôi cần thay đổi thông tin máy,0,vague,0,1
+1,Dữ liệu này bạn lấy từ đâu?,0,out_of_scope,0,1
+1,tôi là [TÊN] it đây,301,greeting,1,1
+2,tôi muốn hỏi về đủ thứ trên đời,0,vague,0,1
+1,xin chào bạn nhé,301,greeting,0,2
+2,xin chào bạn,301,greeting,0,1
+1,xin chào bạn,301,greeting,0,1
+1,"mình không cần hỗ trợ gì cả, chỉ là muốn hói hello thôi",301,greeting,0,1
+1,mình có rất nhiều việc cần bạn hỗ trợ,0,vague,0,1

@@ -1,0 +1,73 @@
+q004 SAI   gold=301 pred=0   llm                553ms Hi IT
+q011 OK    gold=0   pred=0   llm                666ms Trss
+q013 OK    gold=0   pred=0   llm                443ms Tôi cần thay đổi thông tin máy
+q020 OK    gold=0   pred=0   llm                776ms Vẫn không được
+  [q025] 429, đợi 13s (lần 1)
+q025 OK    gold=301 pred=301 llm                892ms hello bạn
+  [q033] 429, đợi 10s (lần 1)
+  [q033] 429, đợi 7s (lần 2)
+q033 SAI   gold=112 pred=0   llm                753ms máy hỏng
+  [q038] 429, đợi 6s (lần 1)
+q038 OK    gold=102 pred=102 llm                664ms máy mình lỗi mật khẩu
+  [q042] 429, đợi 6s (lần 1)
+q042 OK    gold=101 pred=101 llm                807ms máy tôi không lên nguồn
+  [q044] 429, đợi 12s (lần 1)
+q044 OK    gold=301 pred=301 llm                889ms mình không cần hỗ trợ gì cả, chỉ là muốn hói hello
+  [q046] 429, đợi 13s (lần 1)
+q046 SAI   gold=102 pred=0   llm                481ms mật khẩu
+  [q054] 429, đợi 6s (lần 1)
+q054 SAI   gold=301 pred=0   llm                586ms tôi là [TÊN] it đây
+q055 OK    gold=0   pred=0   rule_human           2ms tạo giúp tôi ticket nehs
+  [q056] 429, đợi 12s (lần 1)
+q056 OK    gold=301 pred=301 llm                887ms xin chào bạn
+  [q062] 429, đợi 8s (lần 1)
+q062 OK    gold=203 pred=203 llm                646ms Tôi còn bao nhiêu ngày nghỉ phép
+  [q066] 429, đợi 8s (lần 1)
+q066 OK    gold=0   pred=0   llm                845ms Tôi cần sửa máy tính gấp
+  [q074] 429, đợi 6s (lần 1)
+q074 OK    gold=0   pred=0   llm                731ms giúp tôi sửa máy tính nhé
+  [q075] 429, đợi 7s (lần 1)
+q075 OK    gold=201 pred=201 llm                667ms giúp tôi thắc mắc về bảo hiểm xã hội
+  [q082] 429, đợi 8s (lần 1)
+q082 OK    gold=201 pred=201 llm                961ms hi hr cho tôi hỏi về bao hiểm xã hội nhé
+  [q083] 429, đợi 8s (lần 1)
+q083 OK    gold=203 pred=203 llm                874ms hỏi về phép năm
+  [q086] 429, đợi 8s (lần 1)
+q086 OK    gold=201 pred=201 llm                973ms test bao hiểm xã hội
+  [q087] 429, đợi 7s (lần 1)
+q087 OK    gold=201 pred=201 llm                966ms thắc mắc về bảo hiểm xã hội
+  [q095] 429, đợi 6s (lần 1)
+q095 OK    gold=201 pred=201 llm                621ms tôi muốn hỏi chính sách bảo hiểm
+  [q098] 429, đợi 6s (lần 1)
+q098 OK    gold=205 pred=205 llm                794ms tôi muốn hỏi về tiền lương
+  [q100] 429, đợi 8s (lần 1)
+q100 OK    gold=0   pred=0   llm                770ms tôi muốn hỏi về đủ thứ trên đời
+q103 OK    gold=0   pred=0   rule_human           1ms tạo ticket giúp tôi nhé
+  [q104] 429, đợi 6s (lần 1)
+q104 OK    gold=301 pred=301 llm                766ms xin chào
+  [q106] 429, đợi 6s (lần 1)
+q106 OK    gold=201 pred=201 llm               1066ms xin hỏi về bảo hiểm xã hội
+  [q109] 429, đợi 12s (lần 1)
+q109 OK    gold=109 pred=109 llm                950ms PDA ở kho không scan được wisdom
+  [q114] 429, đợi 6s (lần 1)
+q114 OK    gold=110 pred=110 llm               1533ms cấp giúp tài khoản wisdom cho bạn mới vào kho
+  [q119] 429, đợi 10s (lần 1)
+q119 OK    gold=105 pred=105 llm                848ms khong nhan duoc email tu khach hang
+  [q124] 429, đợi 6s (lần 1)
+q124 OK    gold=0   pred=0   llm                852ms mai mình xin nghỉ phép được không
+  [q126] 429, đợi 12s (lần 1)
+q126 OK    gold=115 pred=115 llm               1250ms mang cham qua khong vao duoc trang noi bo
+  [q127] 429, đợi 6s (lần 1)
+q127 OK    gold=109 pred=109 llm               1053ms may quet handheld bao loi khong tim thay ma
+  [q128] 429, đợi 6s (lần 1)
+q128 SAI   gold=112 pred=0   llm                623ms màn hình bị sọc ngang
+q130 OK    gold=108 pred=108 llm               1044ms máy in tem in mờ quét không được
+  [q131] 429, đợi 6s (lần 1)
+q131 OK    gold=107 pred=107 llm               1997ms máy in tầng 2 bị kẹt giấy
+q148 SAI   gold=206 pred=0   llm               1274ms công ty có chế độ du lịch hằng năm không
+q150 OK    gold=205 pred=205 llm               1268ms khi nào có phiếu lương tháng này
+  [q155] 429, đợi 6s (lần 1)
+q155 OK    gold=206 pred=206 llm               1165ms nội quy giờ làm việc thế nào
+  [q163] 429, đợi 6s (lần 1)
+q163 OK    gold=203 pred=203 llm                936ms đơn xin nghỉ phép nộp cho ai
+Xong dev_llm120b_full: thêm 40 câu -> C:\xampp\htdocs\bot_assist_ai/results/runs/dev_llm120b_full.jsonl

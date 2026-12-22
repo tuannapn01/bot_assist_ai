@@ -1,0 +1,35 @@
+# Chạy:  cp .env.example .env  (điền GROQ_API_KEY)  rồi  docker compose up --build
+# Mở:    http://localhost:8088/demo.php (đổi cổng bằng APP_PORT trong .env)
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASS:-demo_root_pw}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect"]
+      interval: 5s
+      retries: 20
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8088}:80"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: ${DB_PASS:-demo_root_pw}
+      DB_NAME: bot_assist_demo
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-v1}
+      AI_CONTEXT_MODE: ${AI_CONTEXT_MODE:-full}
+      API_TOKEN: ${API_TOKEN:-}
+      API_ALLOW_PRIVATE: 1
+volumes:
+  dbdata:
