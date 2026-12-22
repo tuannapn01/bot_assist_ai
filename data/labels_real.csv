@@ -1,4 +1,4 @@
-department_id,text,gold_id,category,ambiguous,n_occurrences
+﻿department_id,text,gold_id,category,ambiguous,n_occurrences
 1,hi,301,greeting,0,12
 1,test yêu cầu,0,noise,0,1
 1,Máy không lên nguồn LINE 45,101,specific,0,1

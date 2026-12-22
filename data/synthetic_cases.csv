@@ -1,4 +1,4 @@
-department_id,text,gold_id,category,ambiguous
+﻿department_id,text,gold_id,category,ambiguous
 1,laptop cắm sạc mà không lên đèn gì hết,101,specific,0
 1,PC bam nut nguon khong len,101,variant,0
 1,tài khoản bị khóa do nhập sai pass nhiều lần,102,variant,0

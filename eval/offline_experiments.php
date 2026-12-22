@@ -14,6 +14,7 @@ $docs_for = function ($dept) use ($kb) {
 };
 $fh = fopen("$root/data/eval_set.csv", 'r');
 $head = fgetcsv($fh);
+$head[0] = preg_replace('/^\xEF\xBB\xBF/', '', $head[0]); // bỏ BOM (có để Excel đọc đúng tiếng Việt)
 $items = [];
 while (($row = fgetcsv($fh)) !== false) {
     $items[] = array_combine($head, $row);

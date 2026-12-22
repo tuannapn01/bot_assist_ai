@@ -1,4 +1,4 @@
-id,split,origin,department_id,text,gold_id,category,ambiguous,n_occurrences
+﻿id,split,origin,department_id,text,gold_id,category,ambiguous,n_occurrences
 q001,test,real_pilot,1,Dữ liệu này bạn lấy từ đâu?,0,out_of_scope,0,1
 q002,dev,real_pilot,1,Hello,301,greeting,0,8
 q003,test,real_pilot,1,Helo,301,greeting,0,1

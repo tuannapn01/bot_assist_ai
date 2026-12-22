@@ -36,6 +36,7 @@ $docs_for = function ($dept) use ($kb) {
 $items = [];
 $fh = fopen("$root/data/eval_set.csv", 'r');
 $head = fgetcsv($fh);
+$head[0] = preg_replace('/^\xEF\xBB\xBF/', '', $head[0]); // bỏ BOM (có để Excel đọc đúng tiếng Việt)
 while (($row = fgetcsv($fh)) !== false) {
     $r = array_combine($head, $row);
     if ($split === 'all' || $r['split'] === $split) {
@@ -56,6 +57,7 @@ if (isset($opt['tune'])) {
     $dev = [];
     $fh = fopen("$root/data/eval_set.csv", 'r');
     $head = fgetcsv($fh);
+$head[0] = preg_replace('/^\xEF\xBB\xBF/', '', $head[0]); // bỏ BOM (có để Excel đọc đúng tiếng Việt)
     while (($row = fgetcsv($fh)) !== false) {
         $r = array_combine($head, $row);
         if ($r['split'] === 'dev') {

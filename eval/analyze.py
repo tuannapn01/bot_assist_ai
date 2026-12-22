@@ -13,7 +13,7 @@ Metric (giải thích chi tiết ở docs/REPORT.md mục 1 và 4):
 - latency p50/p95, token trung bình, chi phí ước tính mỗi 1.000 yêu cầu (giá Groq trong PRICES)
 Khoảng tin cậy 95% của accuracy theo Wilson (tập test chỉ 40 câu nên khoảng khá rộng).
 """
-import json, math, sys
+import csv, json, math, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -78,8 +78,26 @@ def metrics(rows, model=None):
     return m
 
 
+def load_labels():
+    """Nhãn hiện tại trong data/eval_set.csv. Người rà nhãn sửa file này rồi chạy lại analyze.py là
+    điểm được tính lại, không cần gọi lại LLM (dự đoán của model không phụ thuộc nhãn)."""
+    with (ROOT / "data" / "eval_set.csv").open(encoding="utf-8-sig", newline="") as f:
+        return {r["id"]: r for r in csv.DictReader(f)}
+
+
+LABELS = load_labels()
+
+
 def load(path):
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    for r in rows:
+        lab = LABELS.get(r["id"])
+        if lab is None or lab["text"] != r["text"]:
+            raise SystemExit(f"{path.name}: câu {r['id']} không khớp eval_set.csv (chỉ được sửa cột nhãn, không sửa id/text)")
+        r["gold"], r["category"], r["ambiguous"] = int(lab["gold_id"]), lab["category"], int(lab["ambiguous"])
+        r["correct"] = r["pred"] == r["gold"]
+        r["gold_in_candidates"] = r["gold"] == 0 or r["gold"] in r["candidate_ids"]
+    return rows
 
 
 def fmt(x, p=False):

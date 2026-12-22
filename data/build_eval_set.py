@@ -17,7 +17,7 @@ SEED, TEST_SIZE = 42, 40
 
 def load(path, origin):
     rows = []
-    for r in csv.DictReader(path.open(encoding="utf-8")):
+    for r in csv.DictReader(path.open(encoding="utf-8-sig")):
         rows.append({
             "origin": origin,
             "department_id": int(r["department_id"]),
@@ -61,7 +61,7 @@ def main():
     for r in out:
         r["split"] = "test" if (r["origin"], r["department_id"], r["text"]) in keys else "dev"
     fields = ["id", "split", "origin", "department_id", "text", "gold_id", "category", "ambiguous", "n_occurrences"]
-    with (ROOT / "eval_set.csv").open("w", encoding="utf-8", newline="") as f:
+    with (ROOT / "eval_set.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows({k: r[k] for k in fields} for r in out)
     print(f"Tổng {len(out)} câu -> eval_set.csv")
     for s in ("dev", "test"):

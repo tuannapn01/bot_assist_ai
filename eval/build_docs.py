@@ -89,7 +89,7 @@ def main():
         ["Bỏ câu gắn cờ mơ hồ", D["test_unambiguous"]["n"], p(D["test_unambiguous"]["accuracy"])],
     ]
     # phân bố loại câu trong bộ đánh giá
-    rows = list(csv.DictReader((ROOT / "data" / "eval_set.csv").open(encoding="utf-8")))
+    rows = list(csv.DictReader((ROOT / "data" / "eval_set.csv").open(encoding="utf-8-sig")))
     cnt = Counter((r["category"], r["origin"]) for r in rows)
     cats = sorted({r["category"] for r in rows}, key=lambda c: -(cnt[(c, "real_pilot")] + cnt[(c, "synthetic")]))
     data_dist = [[c, cnt[(c, "real_pilot")], cnt[(c, "synthetic")]] for c in cats]

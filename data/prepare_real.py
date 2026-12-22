@@ -50,7 +50,7 @@ def main():
         item = {"department_id": int(r["department_id"]), "text": msg, "n_occurrences": 1}
         seen[key] = item
         out.append(item)
-    with OUT.open("w", encoding="utf-8", newline="") as f:
+    with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["department_id", "text", "n_occurrences"])
         w.writeheader(); w.writerows(out)
     print(f"{len(rows)} tin nhắn đầu -> {len(out)} câu duy nhất sau chuẩn hóa/ẩn danh -> {OUT.name}")
