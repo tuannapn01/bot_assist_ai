@@ -98,7 +98,7 @@ Lời chào và BHXH chiếm phần lớn vì đây là các câu người dùng
 | Rủi ro | Cách xử lý |
 |---|---|
 | Tin nhắn chứa tên, số điện thoại, đường link nội bộ | Che tên đã biết, URL, IP, số điện thoại, email trước khi gán nhãn. Bỏ mã ticket và mã người dùng LINE. File thô nằm trong `data/raw/`, bị `.gitignore` chặn |
-| Repo cũ từng chứa bản sao cơ sở dữ liệu thật | Bài nộp là repo mới, quét khóa API và mã người dùng LINE trước khi commit |
+| Lộ khóa API hoặc dữ liệu thật qua Git | Bài nộp là repo riêng, chỉ có dữ liệu mô phỏng và dữ liệu đã ẩn danh; quét khóa API và mã người dùng LINE trước khi đẩy lên |
 | Tài liệu nội bộ của công ty | Kho tài liệu là bản mô phỏng, không chép tài liệu thật |
 | Nhật ký vận hành | Hàm `mask_pii()` che thông tin cá nhân trước khi ghi `ai_logs`. Đề xuất giữ 90 ngày |
 | Người dùng giai đoạn chạy thử chủ yếu là IT và HR gõ thử | Câu thật lệch về câu ngắn, câu chào. Báo cáo tách riêng kết quả câu thật và câu mô phỏng |

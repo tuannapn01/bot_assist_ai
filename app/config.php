@@ -32,6 +32,7 @@ cfg('DB_NAME', 'bot_assist_demo');
 // ----- AI -----
 // AI_PROVIDER: 'groq' hoặc '' (tắt AI, chỉ dùng so khớp từ khóa)
 cfg('AI_PROVIDER', 'groq');
+// KHÔNG điền khóa ở đây: file này được đưa lên GitHub. Điền vào config.local.php.
 cfg('GROQ_API_KEY', '');
 // Cấu hình triển khai chọn theo kết quả trên tập test (docs/REPORT.md mục 5 và 7):
 // gpt-oss-120b + prompt v1: độ chính xác cao nhất đã đo và KHÔNG có câu trả lời sai chủ đề.
